@@ -1,0 +1,11 @@
+﻿<section class="mobile-page">
+    <div class="mobile-oage-content">
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+}
