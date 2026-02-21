@@ -19,6 +19,13 @@
         <button class="btn btn-outline-secondary" @onclick="ClearInput">
             Limpar
         </button>
+        <button class="btn btn-outline-info" @onclick="Paste">
+            Colar
+        </button>
+        <button class="btn btn-success ms-2" @onclick="GetBatterry">
+            Bateria
+        </button>
+
     </div>
 </div>
 
@@ -41,6 +48,12 @@ else
                     <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteNote(n.Id)">
                         Excluir
                     </button>
+
+                    <button class="btn btn-sm btn-outline-primary" @onclick="() => Copy(n.Text)">
+                        Copiar
+                    </button>
+
+                    b
                 </div>
             </div>
         }
@@ -91,5 +104,37 @@ else
     {
         var json = JsonSerializer.Serialize(notes);
         await Storage.SetAsync(StorageKey, json);
+    }
+
+    private async Task GetBatterry()
+    {
+        var battery = await Device.GetBatteryAsync();
+
+        if (battery > -1)
+        {
+            newText = $"Sua bateria está em: {battery}%";
+        }
+        else
+        {
+            newText = "Nível de bateria não disponível.";
+        }
+
+    }
+
+    //private Task Copy(MouseEventArgs args)
+    //{
+        //throw new NotImplementedException();
+    //}
+   // private void Paste(MouseEventArgs args)
+    //{
+       // throw new NotImplementedException();
+    //}
+    private async Task Copy(string txt)
+    {
+        await Device.CopyTextAsync(txt);
+    }
+    private async Task Paste()
+    {
+        newText = await Device.ReadTextAsync();
     }
 }

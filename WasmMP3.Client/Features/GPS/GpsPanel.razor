@@ -1,0 +1,48 @@
+﻿@inject DeviceService Device
+
+<h1>Onde estou?</h1>
+
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+@if (location != null)
+{
+    <h5 class="card-title">Sua Localização</h5>
+
+    <div class="ratio ratio-16x9 mb-3">
+        <iframe width="100%"
+                height="350"
+                frameborder="0"
+                style="border:0"
+                src="https://maps.google.com/maps?q=@location.Latitude,@location.Longitude&z=15&output=embed" &quot;
+                allowfullscreen>
+        </iframe>
+    </div>
+
+}
+else
+{
+    <p><em>Clique no botão para obter sua posição...</em></p>
+}
+
+<button class="btn btn-success mt-3" @onclick="GetLocation">Capturar Localização</button>
+
+@code {
+    private Localizacao? location;
+    private string? errorMessage;
+
+    private async Task GetLocation()
+    {
+        try
+        {
+            location = await Device.GetLocalizacaoAsync();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erro ao acessar GPS: {ex.Message}";
+        }
+    }
+}

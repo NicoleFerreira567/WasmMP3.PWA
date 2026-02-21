@@ -1,4 +1,5 @@
-﻿@using WasmMp3.Client.Features.Notas
+﻿@using WasmMp3.Client.Features.GPS
+@using WasmMp3.Client.Features.Notas
 @using static WasmMp3.Client.Components.BottomNav
 
 <div class="app-shell-mobile">
@@ -11,6 +12,15 @@
                 <NotesPanel />
             </MobilePage>
         }
+        else if (activeTab == TabKey.Gps)
+        {
+            <AppHeader Title="GPS" Subtitle="Geolocalização" />
+            <MobilePage>
+                <GpsPanel/>
+            </MobilePage>
+        }
+
+
         else if (activeTab == TabKey.Offline)
         {
             <AppHeader Title="Offline" Subtitle="Status de conexão (próxima feature)" />

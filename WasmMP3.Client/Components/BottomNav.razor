@@ -16,10 +16,15 @@
         <span class="icon">⚙️</span>
         <span class="text">Config</span>
     </button>
+    <button class="bottom-nav-btn @(ActiveTab == TabKey.Gps ? "active" : "")"
+            @onclick="() => Select(TabKey.Gps)">
+        <span class="icon">🗺️</span>
+        <span class="text">Gps</span>
+    </button>
 </nav>
 
 @code {
-    public enum TabKey { Notes, Offline, Settings }
+    public enum TabKey { Notes, Offline, Settings, Gps }
 
     [Parameter] public TabKey ActiveTab { get; set; }
     [Parameter] public EventCallback<TabKey> ActiveTabChanged { get; set; }
