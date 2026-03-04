@@ -42,23 +42,46 @@ window.battery = {
     }
 };
 
-window.getGeolocation = () => {
-    return new Promise((resolve, reject) => {
-        if (!navigator.geolocation) {
-            reject("Geolocalização não suportada.");
-        }
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                resolve({
-                    latitude: position.coords.latitudes,
-                    longitude: position.coords.longitude
-                });
-            },
-            (error) => {
-                reject(error.message);
+//window.getGeolocation = () => {
+  //  return new Promise((resolve, reject) => {
+     //   if (!navigator.geolocation) {
+         //   reject("Geolocalização não suportada.");
+        //}
+       // navigator.geolocation.getCurrentPosition(
+           // (position) => {
+              //  resolve({
+                    //latitude: position.coords.latitude,
+                   // longitude: position.coords.longitude
+               // });
+           // },
+           // (error) => {
+               // reject(error.message);
+           // }
+        //);
+   // });
+//};
+window.gps = {
+    getGeolocation: () => {
+        return new Promise((resolve, reject) => {
+
+            if (!navigator.geolocation) {
+                reject("Geolocalização não suportada.");
+                return;
             }
-        );
-    });
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    resolve({
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude
+                    });
+                },
+                (error) => {
+                    reject(error.message);
+                }
+            );
+        });
+    }
 };
 
 
@@ -85,3 +108,44 @@ window.clipboard = {
         }
     }
 };
+
+window.camera = {
+    startVideo: async (videoElementId, useFrontCamera) => {
+        const video = document.getElementById(videoElementId);
+
+        // Define se usa 'user' (frontal) ou 'environment' (traseira)
+        const facingMode = useFrontCamera ? 'user' : 'environment';
+
+        const constraints = {
+            video: {
+                facingMode: { ideal: facingMode }
+            }
+        };
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const stream = await navigator.mediaDevices.getUserMedia(constraints);
+            window.currentStream = stream;
+            video.srcObject = stream;
+            video.play();
+        }
+    },
+    takePicture: (videoElementId, canvasElementId) => {
+        const video = document.getElementById(videoElementId);
+        const canvas = document.getElementById(canvasElementId);
+        const context = canvas.getContext('2d');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+        return canvas.toDataURL('image/png');
+    },
+    stopVideo: (videoElementId) => {
+        const video = document.getElementById(videoElementId);
+        if (window.currentStream) {
+            window.currentStream.getTracks().forEach(track => track.stop());
+            video.srcObject = null;
+            window.currentStream = null;
+        }
+    }
+};
+
+

@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WasmMP3.Client", "WasmMP3.C
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WasmMp3.Client", "WasmMP3.Client\WasmMp3.Client.csproj", "{47DF5DC1-4343-4CFE-A4E5-46C1E0206D23}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MP3n.API", "MP3n.API\MP3n.API.csproj", "{EE7A86C4-231C-447C-A1B7-72D368A03424}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,6 +31,18 @@ Global
 		{47DF5DC1-4343-4CFE-A4E5-46C1E0206D23}.Release|x64.Build.0 = Release|Any CPU
 		{47DF5DC1-4343-4CFE-A4E5-46C1E0206D23}.Release|x86.ActiveCfg = Release|Any CPU
 		{47DF5DC1-4343-4CFE-A4E5-46C1E0206D23}.Release|x86.Build.0 = Release|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Debug|x64.Build.0 = Debug|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Debug|x86.Build.0 = Debug|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Release|x64.ActiveCfg = Release|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Release|x64.Build.0 = Release|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Release|x86.ActiveCfg = Release|Any CPU
+		{EE7A86C4-231C-447C-A1B7-72D368A03424}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -30,10 +30,11 @@ namespace WasmMp3.Client.Services
         public ValueTask<string> ReadTextAsync()
             => _js.InvokeAsync<string>("clipboard.readText");
 
-  
-    //nível bateria
-    public ValueTask<double> GetBatteryAsync()
-        => _js.InvokeAsync<double>("battery.getLevel");
+
+
+        //nível bateria
+        public ValueTask<double> GetBatteryAsync()
+            => _js.InvokeAsync<double>("battery.getLevel");
 
 
         //gps
@@ -41,6 +42,19 @@ namespace WasmMp3.Client.Services
         public ValueTask<Localizacao> GetLocalizacaoAsync()
                 => _js.InvokeAsync<Localizacao>("gps.getGeolocation");
 
-    }
+
+        //camera
+        public ValueTask StartVideoAsync(string videoElementId, bool useFrontCamera)
+            => _js.InvokeVoidAsync("camera.startVideo", videoElementId, useFrontCamera);
+
+        public ValueTask<string> TakePictureAsync(string videoElementId, string canvasElementId)
+            => _js.InvokeAsync<string>("camera.takePicture", videoElementId, canvasElementId);
+
+        public ValueTask StopVideoAsync(string videoElementId)
+            => _js.InvokeVoidAsync("camera.stopVideo", videoElementId);
+
+
 
     }
+
+}
